@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum max-flow on binary unicyclic networks with shared tensors · Zirun Nie</title>
+<meta name="description" content="We determine quantum max-flow for trivalent binary trees and unicyclic networks with arbitrary shared tensors, local index orders and boundary cuts. A local cofactor formula gives the inverse of the alternating flattening in optimal generic bond dimension four.">
+<meta name="citation_title" content="Quantum max-flow on binary unicyclic networks with shared tensors">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/26">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/binary-unicyclic-max-flow/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/binary-unicyclic-max-flow/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+
+li{margin:.4rem 0}li span{color:#526861;white-space:nowrap;font: .85rem system-ui}
+code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px solid #95b5ac}
+
+pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem}h1{overflow-wrap:anywhere}
+
+h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
+</head>
+<body><main>
+<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 1.0</p>
+<h1>Quantum max-flow on binary unicyclic networks with shared tensors</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University · 26 December 2026</p></header>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/binary-unicyclic-max-flow/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/binary-unicyclic-max-flow">Repository</a></nav>
+<p>We determine quantum max-flow for trivalent binary trees and unicyclic networks with arbitrary shared tensors, local index orders and boundary cuts. A local cofactor formula gives the inverse of the alternating flattening in optimal generic bond dimension four.</p>
+<h2>Original problem</h2>
+<p><a href="https://arxiv.org/pdf/1508.04644#page=10">Cui, Freedman, Sattath, Stong and Minton, the equality question after Definition 4.1</a></p>
+<p>When do quantum max-flow and quantum min-cut agree for binary tensor networks with shared tensors and arbitrary local index orders?</p><p>Every tree and every odd unicyclic network in the trivalent binary model attains its cut. On an alternating cycle the flow is three quarters of the cut exactly when each unordered pair of colored tensor slots occurs equally on odd and even edges. Trees attached to a cycle yield a block formula with a sharp bound on the deficit. For arbitrary site tensors the alternating determinant is a power of the difference of two local determinant products. The inverse has periodic bond dimension at most four, generically four from eight sites on.</p>
+<section lang="zh"><h2>共享张量的二元单圈网络量子最大流</h2><p>在二元三价网络中，任意树和奇单圈图都达到最小割。对于交替偶圈，逐一比较带颜色的张量槽位对在奇偶边上的出现次数。每对次数都相等时，最大流恰为最小割的四分之三，其余情形达到最小割。带树的单圈图有精确分块公式。交替展平可逆时，其逆张量的键维至多为四，八站点起一般情形恰好需要四。</p></section>
+<h2>Citation</h2>
+<p class="cite">Zirun Nie. Quantum max-flow on binary unicyclic networks with shared tensors. Preprint, version 1.0, 26 December 2026. https://github.com/GhoulRabbit/binary-unicyclic-max-flow/tree/v1.0</p>
+<p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
+<h2>Finite checks</h2><ul><li><a href="check.py">check.py</a></li><li><a href="checks.txt">checks.txt</a></li></ul>
+<footer><a href="https://github.com/GhoulRabbit/binary-unicyclic-max-flow/blob/v1.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
+</main></body></html>

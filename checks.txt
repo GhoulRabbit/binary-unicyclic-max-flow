@@ -1,0 +1,17 @@
+Independent tensors, five characteristics: 300
+Cofactor reshaping and both product identities: 240
+One tensor, 4 sites up to a common renaming, full / balanced: 211 5
+One tensor, 6 sites up to a common renaming, full / balanced: 7673 103
+Three available tensors, 4 sites, full / balanced: 24 24
+Three available tensors, 6 sites, full / balanced: 24 24
+Three available tensors, 8 sites, full / balanced: 24 24
+Three available tensors, 10 sites, full / balanced: 24 24
+Three available tensors, 12 sites, full / balanced: 24 24
+Uniform exceptional and ordinary tensors, 4 through 14 sites: 12
+Direct contractions with attached pairs, up to 12 terminals: 58
+Three-interval slices of the scaled inverse, 8 sites: 8 6 6 4
+Three-interval slices of the scaled inverse, 10 sites: 8 6 6 4
+Three-interval slices of the scaled inverse, 12 sites: 8 6 6 4
+Nested branches, neutral labels, and small reduced cycles: 9
+Distinct rational weights in two combs, sizes 1 through 10: 2046
+All checks passed.

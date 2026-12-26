@@ -1,0 +1,975 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathcal D}
+\DeclareMathOperator{\cof}{cof}
+\newcommand{\QMF}{\operatorname{QMF}}
+\newcommand{\QMC}{\operatorname{QMC}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{im}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\hypersetup{pdftitle={Quantum max-flow on binary unicyclic networks with shared tensors},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Quantum max-flow on binary unicyclic networks\\ with shared tensors\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We determine quantum max-flow for every trivalent binary tree and
+unicyclic network, with arbitrary tensor identifications, local index
+orders and boundary bipartitions. This answers the equality question
+of Cui, Freedman, Sattath, Stong and Minton for Version II on these
+graphs. On an alternating cycle the flow is three quarters of the cut
+exactly when every pair of incident tensor slots occurs equally often
+on odd and even edges. Otherwise the cut is attained. For arbitrary
+site tensors we express the determinant of the alternating flattening
+through local \(4\times4\) determinants. Every singular specialization
+loses at least a quarter of the rank. For invertible flattenings, local
+cofactors give the inverse in bond dimension four, which is optimal
+for generic data on eight or more sites. Attached trees split the
+flattening into cycle blocks. We count the deficient blocks by a
+polynomial identity and bound their number by Sperner's theorem.
+The resulting bound on the relative deficit is sharp. Every odd
+cycle with attached trees attains its cut.
+
+\section{The equality criterion on a cycle}\label{sec:ring}
+
+A change of index order at one vertex of a four-cycle can raise its
+quantum max-flow from three to four. This example of Cui, Freedman,
+Sattath, Stong and Minton \cite[Examples 4.2 and 4.3]{CF} concerns
+a single tensor used at every vertex. After Definition 4.1 they ask
+for a necessary and sufficient condition for equality with the quantum
+min-cut in this model, called Version II. We give such a condition
+on binary cycles and extend it to cycles with arbitrary trees attached.
+
+All graphs in this paper are finite, connected and simple. The
+terminals have degree one, all other vertices have degree three,
+and each edge carries the space \(\C^2\). The terminals are partitioned
+into two sides \(S,T\). An internal vertex is assigned a color and
+a bijection from its incident edges to the three slots of a tensor
+in \((\C^2)^{\otimes3}\). Vertices of one color use the same tensor.
+Different colors have independent parameters. Contraction uses the
+standard bilinear pairing. With one color these are exactly the
+networks of Version II on the graphs under consideration.
+
+Write \(\QMF\) for the largest rank of the boundary tensor viewed
+as a matrix with row indices in \(S\) and column indices in \(T\).
+It equals the rank for generic color tensors, since the entries
+are polynomials. The quantum min-cut is \(\QMC=2^\nu\), where \(\nu\)
+is the fewest edges separating \(S\) from \(T\), including terminal
+edges among the candidates. Summing over the labels of a cut gives
+\(\QMF\le\QMC\).
+
+First take a cycle with one terminal at every vertex. A cut is
+\emph{alternating} if successive terminals are on opposite sides
+all the way around the cycle. The type of an internal edge end is
+the pair consisting of its vertex color and the tensor slot used
+there. The type of an edge is the unordered pair of its end types,
+with repetitions allowed. Number the edges cyclically. On an even
+cycle call the types \emph{balanced} if each type occurs equally
+often at odd and even positions.
+
+\begin{theorem}\label{thm:cycle}
+On a cycle, \(\QMF=\QMC\) unless the cut is alternating and the edge
+types are balanced. In that case the cycle has length \(2d\) and
+\[
+    \QMF=3\cdot2^{d-2},\qquad \QMC=2^d .
+\]
+In all cases \(\nu\) is the matching number of the cycle edges between
+opposite sides.
+\end{theorem}
+
+For example, use one tensor with left and right slots \(1,2\) at
+every vertex. All internal edges have type \(\{1,2\}\). Exchanging
+these two slots at one vertex creates one edge of type \(\{1,1\}\)
+and one of type \(\{2,2\}\). On an alternating cut the rank goes
+from \(3\cdot2^{d-2}\) to \(2^d\) at every length. If all slot
+orders are fixed and the colors vary, the unordered pair of slot
+types records the ordered pair of successive colors.
+
+Gesmundo, Landsberg and Walter \cite[Theorem I.5]{GLW} proved the
+upper bound \(3\cdot2^{d-2}\) for a single repeated tensor in a fixed
+order. Zhang \cite{Z1} proved equality for all \(d\) and determined
+the four-cycle value in every common dimension. DFR \cite{DFR}
+also proved the four-cycle formula. Zhang \cite{Z2} treated
+nonalternating cuts with fixed order, including a path argument
+we use below. Gesmundo, Lysikov and Steffan \cite[Section 1.3]{GLS}
+discussed the broader periodic problem. The distinction between
+orders is essential even with a single tensor. A proof based only
+on cyclic translation symmetry loses its hypothesis as soon as
+one vertex is reordered.
+
+Our main algebraic result replaces that symmetry by an identity
+for arbitrary site tensors. Section~\ref{sec:det} states the identity
+and proves it by a local inversion formula. Section~\ref{sec:sing}
+determines the generic bond dimension of the inverse. Section~\ref{sec:orders} proves
+Theorem~\ref{thm:cycle}. Sections~\ref{sec:trees} and
+\ref{sec:width} give the exact count and sharp bound for graphs
+with attached trees.
+
+\section{The alternating determinant}\label{sec:det}
+
+Let \(X_i(0),X_i(1)\) be two \(2\times2\) matrices at each of \(2d\)
+sites, where \(d\ge2\). Use cyclic subscripts. In lexicographic order
+on binary words define
+\begin{equation}\label{eq:F}
+ F_{x,y}=\tr\bigl(X_1(x_1)X_2(y_1)\cdots
+                  X_{2d-1}(x_d)X_{2d}(y_d)\bigr).
+\end{equation}
+For the edge from \(i\) to \(i+1\) put
+\[
+ P_i=\Big[(X_i(a)X_{i+1}(b))_{uv}\Big]_{(a,b),(u,v)},\qquad
+ b_i=\det P_i,\qquad
+ \D=\prod_{i\ {\rm even}}b_i-\prod_{i\ {\rm odd}}b_i .
+\]
+Both index pairs run in the order \(00,01,10,11\). Thus \(b_i\)
+tests whether the four products at two consecutive sites form a
+basis of the matrix space.
+
+Write \(\cof P=(\adj P)^{\mathsf T}\) for the matrix of signed
+cofactors. Pair consecutive sites along all even edges, including
+the pair \((2d,1)\). At each pair replace \(P_i\) by \(\cof P_i\),
+reading each row again as a \(2\times2\) matrix on the virtual
+indices \(u,v\). Take the trace of their cyclic product with
+physical indices in their original positions. Call the resulting
+flattening \(F_{\mathrm e}\). Define \(F_{\mathrm o}\) by pairing
+along odd edges.
+
+\begin{theorem}\label{thm:det}
+Let \(m=2^{d-2}\). As an identity over the integers in all the site
+entries,
+\begin{equation}\label{eq:det}
+                  \det F=\D^m .
+\end{equation}
+The polynomial \(\D\) is irreducible over \(\C\). Every minor of
+size \(3m+s\), \(1\le s\le m\), is divisible over the integers by
+\(\D^s\). The polynomial matrix
+\[
+          G=(F_{\mathrm e}-F_{\mathrm o})^{\mathsf T}
+          \quad\text{satisfies}\quad FG=GF=\D I .
+\]
+Over any field, \(\D=0\) implies \(\rank F\le3m\). Equality holds
+at every smooth point of this hypersurface, where
+\(\im G=\ker F\).
+\end{theorem}
+
+A high power in a determinant may come from just one diagonal
+entry, as happens for \(\diag(\D^m,1,\ldots,1)\). The local
+cofactor identity prevents this and gives an inverse with a single
+power of \(\D\) in the denominator.
+
+\subsection{An inversion identity for edge weights}
+
+For a \(2\times2\) matrix \(K\) put
+\[
+ c(K)=\prod_{p,q=0}^1 K_{pq},\qquad
+ K^\#=(\det K)\cof K,\qquad
+ K^\circ_{pq}=\prod_{(u,v)\ne(p,q)}K_{uv}.
+\]
+For \(2d\) edge matrices \(K_i\) set \(A_j=K_{2j-1}\), \(B_j=K_{2j}\)
+and define
+\begin{align}
+ H(A,B)_{x,y}&=\prod_{j=1}^d A_j(x_j,y_j)B_j(y_j,x_{j+1}), \label{eq:H}\\
+ E&=\prod_j\bigl((\det A_j)^2c(B_j)\bigr)
+       -\prod_j\bigl(c(A_j)(\det B_j)^2\bigr). \label{eq:E}
+\end{align}
+The next computation is related to the inversion identities for
+diagonal transfer matrices. In the self-dual Potts model, Pearce
+\cite[pp.~6466--6467]{Pearce} used a local zero to force two
+periodic spin configurations to agree everywhere or differ
+everywhere. Here the two local transforms are cubic polynomials of
+arbitrary edge entries. They give identical terms on complementary
+words, so subtraction removes those terms.
+
+\begin{lemma}\label{lem:H}
+For arbitrary binary edge matrices,
+\begin{equation}\label{eq:Hinv}
+  H(A,B)\bigl(H(A^\#,B^\circ)-H(A^\circ,B^\#)\bigr)^{\mathsf T}
+     = E I .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a position and abbreviate the consecutive row bits in the two
+factors by \(p,q\) and \(p',q'\). Summing the column bit gives,
+respectively,
+\[
+ L=\sum_y A_{py}B_{yq}A^\#_{p'y}B^\circ_{yq'},\qquad
+ R=\sum_y A_{py}B_{yq}A^\circ_{p'y}B^\#_{yq'} .
+\]
+Write \(\bar p=1-p\). The local identities needed are
+\[
+\begin{array}{c|cc}
+ (p',q')& L&R\\ \hline
+ (p,q)&(\det A)^2c(B)&c(A)(\det B)^2\\
+ (\bar p,q)&0& *\\
+ (p,\bar q)& *&0\\
+ (\bar p,\bar q)& h_{pq}&h_{pq}
+\end{array}
+\]
+where
+\[
+ h_{pq}=(-1)^{1+p+q}\det A\det B\,
+           A_{p0}A_{p1}B_{0q}B_{1q}.
+\]
+Indeed when \(q'=q\), \(B_{yq}B^\circ_{yq}=c(B)\) and the remaining
+sum in \(L\) is a cofactor expansion. The calculation for \(R\)
+when \(p'=p\) is the transpose. In the last row,
+\(A_{py}A^\#_{\bar p y}=(-1)^{1+p+y}\det A\, A_{p0}A_{p1}\).
+Summing the two remaining terms gives
+\((-1)^q\det B\,B_{0q}B_{1q}\) after the sign \((-1)^y\)
+is included. Interchanging the factors gives the same value for
+\(R\).
+
+If two cyclic words agree at some positions and disagree at others,
+their comparison has transitions in both directions. Each product
+of local factors then has a zero. If the words are complementary
+the two products cancel, and if they agree the difference is \(E\).
+\end{proof}
+\subsection{General site tensors}
+
+Use independent \(2\times2\) matrices \(U_i,V_i,W_i\) at each site
+to parametrize the slices by
+\begin{equation}\label{eq:ghz}
+ X_i(a)=U_i\diag(V_i(a,0),V_i(a,1))W_i^{\mathsf T},
+ \qquad K_i=W_i^{\mathsf T}U_{i+1}.
+\end{equation}
+This parameterization is dominant over \(\C\). Indeed, when \(X_i(0)\)
+is invertible and \(X_i(1)X_i(0)^{-1}\) has distinct eigenvalues,
+take \(U_i\) to be an eigenbasis, \(W_i^{\mathsf T}=U_i^{-1}X_i(0)\)
+and the rows of \(V_i\) to consist of ones and the corresponding
+eigenvalues. In particular all three factors may be taken invertible
+at a generic site.
+
+In these variables \(F\) is obtained from \(H\) by applying \(V_i\)
+on each physical leg. The change multiplies the determinant by
+\(\prod_i(\det V_i)^{2^{d-1}}\). Moreover
+\begin{equation}\label{eq:bi}
+ b_i=(\det V_i\det V_{i+1}\det U_i\det W_{i+1})^2 c(K_i).
+\end{equation}
+To see this, first set the two physical factors to the identity.
+Product \(a,b\) is then \(K_i(a,b)\) times the outer product of
+column \(a\) of \(U_i\) and column \(b\) of \(W_{i+1}\).
+Restoring the physical factors multiplies the determinant by
+\(\det(V_i\otimes V_{i+1})\). Hence, under \eqref{eq:ghz},
+\begin{equation}\label{eq:pull}
+             \D=\left(\prod_i\det V_i\right)^2 E .
+\end{equation}
+
+The same substitution gives the cofactor construction. To check it,
+let \(V_{\rm odd}\) and \(V_{\rm even}\) be the ordered tensor products
+of the physical factors on the two sides. Then
+\[
+ F=V_{\rm odd} H(A,B) V_{\rm even}^{\mathsf T},\qquad
+ F_{\rm e}=\left(\prod_i\det V_i\right)^2
+       V_{\rm odd}^{-\mathsf T}H(A^\#,B^\circ)V_{\rm even}^{-1}.
+\]
+Indeed, in
+\[
+ P_i=(V_i\otimes V_{i+1})\diag\bigl(K_i(a,b)\bigr)_{a,b}
+                      (U_i\otimes W_{i+1})^{\mathsf T}
+\]
+taking cofactors preserves product order. The middle factor contributes
+\(K_i^\circ\) on every paired edge. Each individual leg matrix \(R\)
+in the tensor products becomes \((\det R)^2 R^{-\mathsf T}\),
+by the determinant of a Kronecker product. Across an unpaired edge
+the two resulting virtual factors contract to
+\[
+        (\det W_i\det U_{i+1})^2 W_i^{-1}U_{i+1}^{-\mathsf T}
+                    =K_i^\# .
+\]
+The odd pairing interchanges the two transforms. Thus
+\eqref{eq:Hinv} and \eqref{eq:pull} give \(FG=\D I\) on a dense
+set. The polynomial identity holds everywhere, and \(GF=\D I\)
+follows first at invertible points and then identically.
+
+\subsection{The determinant and complementary minors}
+
+For an invertible \(K\) put
+\[
+ \lambda(K)=\frac{c(K)}{(\det K)^2}.
+\]
+If all its entries are nonzero, set \(z(K)=K_{00}K_{11}/(K_{01}K_{10})\).
+Then \(\lambda(K)=z(K)/(z(K)-1)^2\). Both functions are invariant
+under independent nonzero row and column scalings.
+\begin{lemma}\label{lem:irr}
+The polynomial \(E\) with \(K_i=W_i^{\mathsf T}U_{i+1}\) is
+irreducible in the entries of the matrices \(U_i,W_i\) over \(\C\).
+So is \(\D\) in the original site entries.
+\end{lemma}
+
+\begin{proof}
+Invert the determinants of \(U_i,W_i\) and the entries of \(K_i\).
+We may now use \(U_i,K_i\) as independent coordinates. For each
+\(K_i\) use three of its entries and \(z_i=z(K_i)\) as coordinates,
+solving for the fourth entry. Up to a unit, \(E\) becomes
+\[
+     \prod_{i\ {\rm even}}\lambda_i-\prod_{i\ {\rm odd}}\lambda_i,
+       \qquad \lambda_i=\frac{z_i}{(z_i-1)^2}.
+\]
+All \(z_i,z_i-1\) are units. Isolating \(z_1\), the equation becomes
+\[
+     R(z_1-1)^2-z_1=0,\qquad
+     R=\frac{\prod_{i\ {\rm even}}\lambda_i}
+             {\prod_{i\ {\rm odd},\ i>1}\lambda_i}.
+\]
+The discriminant \(1+4R\) has a simple pole at \(z_3=0\), since
+\(d\ge2\). It is therefore not a square in the rational function
+field of the other variables. The quadratic is primitive with unit
+leading coefficient, and neither \(z_1\) nor \(z_1-1\) divides it.
+Gauss's lemma proves irreducibility after localization.
+
+None of the inverted polynomials divides \(E\). Each determinant is
+irreducible, as is each entry of \(K_i\), a bilinear form of rank
+two in two independent columns. For a specified singular factor
+\(U_{i+1}\) or \(W_i\), one can make \(K_i\) rank one with all entries
+nonzero and take all other edge matrices invertible with all entries
+nonzero. For a specified zero entry of \(K_i\), one can instead make
+that edge matrix invertible with just this entry zero. In each case
+exactly one product in \eqref{eq:E} vanishes. These assignments are
+independent since each matrix factor occurs at just one edge.
+This proves the first assertion.
+
+If \(\D\) factored, \eqref{eq:pull} would give a factor whose pullback
+depends only on the \(V_i\). Every monomial in a pullback has equal
+degrees in \(U_i,V_i,W_i\) at each site \(i\). Such a factor must
+therefore pull back to a constant, and dominance makes the original
+factor constant.
+\end{proof}
+
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:det}]
+The identity \(FG=\D I\) implies that \(\det F\) divides \(\D^{4m}\).
+By Lemma~\ref{lem:irr} and the respective degrees \(4m,4\) in one
+site, \(\det F\) is a constant times \(\D^m\). The constant is one.
+In \eqref{eq:ghz} take \(U_i=V_i=I\), every \(A_j=I\) and every
+\(B_j\) the all-ones matrix. Then \(F=I\) and \(\D=1\).
+
+For index sets \(I,J\) of size \(3m+s\), Jacobi's complementary
+minor identity and \(F^{-1}=G/\D\) give
+\[
+        \det F_{I,J}=\pm\D^s\det G_{J^c,I^c}.
+\]
+These are polynomial identities between integer polynomials.
+The minor divisibilities imply the stated upper bound in every
+characteristic. At a smooth zero choose a line on which the derivative
+of \(\D\) is one. The determinant vanishes to order \(m\) along
+this line, at least the corank of the constant matrix by multilinearity
+in its columns. Hence the rank is \(3m\). Differentiating \(GF=\D I\)
+along the line gives \(GF'w=w\) for \(Fw=0\). The reverse inclusion
+\(\im G\subseteq\ker F\) follows from \(FG=0\) at that point.
+\end{proof}
+
+\begin{corollary}\label{cor:three}
+Suppose every edge matrix in \eqref{eq:H} is invertible with no
+zero entries. Then
+\[
+ \rank H=
+ \begin{cases}
+ 4m & \text{if }\prod_{i\ {\rm even}}\lambda(K_i)
+                  \ne\prod_{i\ {\rm odd}}\lambda(K_i),\\
+ 2m & \text{if all }z(K_i)=-1,\\
+ 3m & \text{otherwise}.
+ \end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+For \(U_i=V_i=I\) formulas \eqref{eq:ghz} and \eqref{eq:pull} give
+\(F=H\) and \(\D=E\). The first case follows from the determinant. At equality of the two
+products, if one \(z_i\ne-1\), vary it with all other coordinates
+fixed. The derivative of \(z/(z-1)^2\) is \(-(z+1)/(z-1)^3\), so
+this gives a smooth zero of \(E\), hence of \(\D\) by \eqref{eq:pull}
+with \(U_i=V_i=I\). If all \(z_i=-1\), row and column scalings
+reduce every edge matrix to
+\(\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\).
+These scalings act diagonally on the rows and columns of \(H\).
+The resulting rows are the characters of the binary cube indexed by
+\((x_j+x_{j+1}\bmod 2)_j\). Exactly \(2^{d-1}\) characters occur,
+since the kernel of this index map consists of the two constant words.
+\end{proof}
+
+\section{Optimal bond dimension of the inverse}\label{sec:sing}
+
+Regard an inverse matrix \(F^{-1}_{y,x}\) as a tensor in the original
+cyclic order \(x_1,y_1,\ldots,x_d,y_d\). Its periodic bond dimension
+is the least \(b\) admitting a trace representation as in
+\eqref{eq:F} with site-dependent \(b\times b\) slices. In particular
+we keep the individual binary sites separate.
+
+\begin{theorem}\label{thm:inverse}
+Every invertible \(F\) in \eqref{eq:F} has inverse of periodic bond
+dimension at most four. For \(2d\ge8\) this dimension is exactly
+four for generic site tensors.
+\end{theorem}
+
+\begin{proof}
+For the upper bound, reshape each paired cofactor matrix so that
+\((a,u)\) indexes rows and \((b,v)\) indexes columns. In the
+factorization of Section~\ref{sec:det} its entries are obtained from
+the two-index array \(K_i^\circ\) by applying a linear map on each
+index. Indeed each of the two physical factors and the corresponding
+outer virtual factor depends on just one of the two spins. The
+reshaped rank is at most two, and vanishing of its three-row minors
+extends this to arbitrary data. Factoring a rank-at-most-two matrix
+through a two-dimensional space splits the paired tensor back into
+two individual sites. Each of \(F_{\rm e},F_{\rm o}\) thus has bond
+dimension at most two in the original ordering. Block diagonal sums
+and a scalar on one site give bond dimension four for the inverse.
+
+For the lower bound let \(2d\ge8\). Generic independent edge data
+suffice. Indeed \eqref{eq:ghz} is dominant and allows arbitrary
+\(K_i\), so its restriction by generic edge conditions has dense
+constructible image. Up to invertible physical changes and scaling,
+which preserve bond dimension, the inverse is the difference in
+\eqref{eq:Hinv}. The ordered pair of edge matrices \((R_i,S_i)\) is
+\((K_i^\#,K_i^\circ)\) or its reverse. Both matrices are generically
+invertible. The entrywise ratio \(K^\circ/K^\#\) is
+\begin{equation}\label{eq:ratio}
+    \frac{K_{01}K_{10}}{\det K}
+       \begin{pmatrix}1&-z(K)\\-z(K)&1\end{pmatrix}.
+\end{equation}
+
+Partition the cycle into three consecutive intervals. The first two
+have length at least three and the last has length two. For each long
+interval and fixed endpoint bits \(a,b\), take the vector of products
+of its internal edge entries over all spin assignments with these
+endpoints, extending by zero outside this support. Do this for both
+\(R\) and \(S\). The two vectors are generically independent.
+Flipping one interior bit changes the ratio of their entries by
+\(z(K_i)^{\pm1}z(K_{i+1})^{\pm1}\) on its two adjacent edges, which
+is generically different from one. The four endpoint pairs have
+disjoint support. Thus the eight vectors in each long interval are
+independent.
+
+On each long interval map these vectors to the eight standard basis
+vectors of two copies of \(M_2(\C)\). The three edges between
+intervals have invertible weights. Absorb them by invertible changes
+of the long-interval bases, separately in each summand. For instance
+\(\tr(A R_i B R_j X R_k)\) becomes \(\tr(A' B' X)\) with
+\(A'=R_k A R_i\) and \(B'=B R_j\). Contracting the short interval
+against four variables \(x=(x_{ab})\) now gives the bilinear form
+\[
+       \tr(A_1 B_1 X(x))-\tr(A_2 B_2 Y(x)),
+       \qquad
+       X(x)_{ab}=R_h(a,b)x_{ab},\quad Y(x)_{ab}=S_h(a,b)x_{ab},
+\]
+where \(h\) is the edge internal to the short interval. This slice
+has rank \(2\rank X(x)+2\rank Y(x)\), by the trace pairing. Its
+generic rank is eight, and its rank is at most six on either
+quadric \(\det X(x)=0\) or \(\det Y(x)=0\). The two quadrics are
+irreducible, being invertible rescalings of the ordinary determinant.
+They are distinct by \eqref{eq:ratio}, since the cross ratio of
+the entrywise ratio is \(z(K_h)^{\pm2}\ne1\) generically.
+
+A representation with bond dimension at most three would survive
+grouping and both linear maps. Padding with zeros if needed, it gives
+\(\tr(L(A_1,A_2) M(B_1,B_2) N(x))\) with linear maps into
+\(M_3(\C)\). A rank-eight slice forces
+\(L,M\) to embed their domains as hyperplanes. If \(N(x)\) is
+invertible, the unrestricted trace pairing on \(M_3(\C)\) has
+rank nine and loses at most two on these hyperplanes. Thus
+\(\det N(x)\) vanishes on both quadrics. It is a nonzero cubic,
+since a singular \(N(x)\) gives unrestricted rank
+\(3\rank N(x)\le6\). Divisibility by two distinct irreducible
+quadratics is impossible.
+\end{proof}
+\section{Tensor identifications and local index orders}\label{sec:orders}
+
+For every color \(a\) and slot \(j\) choose a \(2\times2\) matrix
+\(U_{a,j}\). Write the color tensor as
+\begin{equation}\label{eq:color}
+ T_a=\sum_{s=0}^1 U_{a,1}e_s\otimes U_{a,2}e_s\otimes U_{a,3}e_s .
+\end{equation}
+The eigenbasis construction in Section~\ref{sec:det} proves
+dominance independently for every color. We may therefore compute
+maximum ranks by using these matrices as indeterminates. After
+invertible changes of physical basis a terminal records its vertex
+spin \(s\). An edge between types \(p,q\) contributes the weight
+\(K_{pq}=U_p^{\mathsf T}U_q\). Reversing the order transposes the
+matrix and preserves \(\lambda\).
+
+\begin{lemma}\label{lem:types}
+The rational functions \(\lambda(U_p^{\mathsf T}U_q)\) indexed by the
+distinct unordered pairs of types are multiplicatively independent.
+\end{lemma}
+
+\begin{proof}
+For any chosen pair we can keep all slot matrices invertible and
+make just that pair's function zero. For \(p\ne q\), take the first
+columns of \(U_p,U_q\) to be the two coordinate vectors. Choose
+the remaining columns generically, avoiding all other orthogonalities
+and all zero determinants. For a repeated type \(p=q\), take the
+first column of \(U_p\) to be \((1,\mathrm i)^{\mathsf T}\), which
+is orthogonal to itself for the bilinear pairing. Again choose all
+other columns generically. In either case the requirements exclude
+only a finite union of proper algebraic sets. After cancelling
+common powers in a proposed equality of monomials, any factor
+left on one side could be made zero in this way.
+\end{proof}
+
+In the weighted cycle each vertex spin is an external index and
+each coefficient is the product of its edge weights.
+
+\begin{lemma}\label{lem:path}
+Suppose every edge weight is invertible and has no zero entries.
+For a nonalternating cut of a cycle of length at least three,
+the flattening has rank \(2^\nu\), where \(\nu\) is the matching
+number of the edges between opposite sides.
+\end{lemma}
+
+\begin{proof}
+Weights within a side act by invertible diagonal scalings. Remove
+them. The remaining graph is a disjoint union of paths and isolated
+vertices, and the flattening is a tensor product. On \(h\) successive
+alternating vertices the smaller side has \(\lfloor h/2\rfloor\)
+vertices. When \(h\) is odd fix the first spin, leaving a path of
+even order and an invertible diagonal scaling. On an even path,
+apply the inverse of the first edge weight, transposed if necessary,
+on its leaf index. This identifies that index with the next spin.
+The two values give separate blocks on the remaining path, each
+with an invertible diagonal scaling from the second edge, if present.
+Induction gives rank \(2^{\lfloor h/2\rfloor}\). This is the
+weighted path argument of Zhang \cite{Z2}, with each edge allowed
+its own matrix.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cycle}]
+A matching across the sides gives edge-disjoint terminal paths.
+Conversely edge-disjoint terminal paths cannot share a degree-three
+vertex. Choosing a crossing edge on each path gives a matching.
+The unit-capacity max-flow min-cut theorem proves the formula for
+\(\nu\), as in \cite{Z2}. Lemma~\ref{lem:path} applies when the
+cut is nonalternating. Otherwise use \eqref{eq:color}. Generically
+all edge weights are invertible with no zero entries and
+\(z(K)\ne-1\), as one sees by taking every slot matrix equal to
+\(\left(\begin{smallmatrix}2&1\\1&0\end{smallmatrix}\right)\).
+Lemma~\ref{lem:types} shows that the two products in
+Corollary~\ref{cor:three} agree identically exactly under balance.
+The generic rank is the maximum.
+\end{proof}
+
+\section{Trees attached to a cycle}\label{sec:trees}
+
+Consider a unicyclic graph, that is, a graph with exactly one cycle.
+The branch off each cycle vertex is either a terminal edge or a
+rooted binary tree. A branch has a label \(S,T\) or \(0\) computed
+from its leaves. Each leaf sends its side. At a vertex with two
+children, ignore zeros and pass on the common nonzero side if
+one exists. Two zeros give zero. Opposite sides give zero and
+create a new binary index, called a register. Write \(r\) for
+the total number of registers. The root labels are placed at the
+corresponding cycle vertices.
+
+Suppress the vertices with label \(0\), joining consecutive surviving
+vertices in cyclic order. Let \(\ell\) be the number of survivors.
+For \(\ell\ge3\), write \(\nu_0\) for the matching number of the
+crossing edges on the reduced cycle. Put \(\nu_0=1\) for two
+survivors on opposite sides, and \(\nu_0=0\) in the other cases with
+\(\ell\le2\).
+
+\begin{theorem}\label{thm:unicyclic}
+For every unicyclic network as above,
+\(\QMC=2^{r+\nu_0}\). The flow equals this cut unless the reduced
+cycle is alternating of length \(2d\ge4\). In that case
+\begin{equation}\label{eq:blockcount}
+   \QMF=2^{r+d}-B\,2^{d-2}, \qquad 0\le B\le2^r .
+\end{equation}
+Here \(B\) counts the register assignments that pass the product
+identity test below. In particular equality with the cut is
+equivalent to the failure of that identity for every assignment.
+For a tree the flow always equals the cut.
+\end{theorem}
+
+A six-cycle already gives a value strictly between three quarters
+of the cut and the full cut. Figure~\ref{fig:pair} shows the two
+branches responsible for this effect. Each joins opposite sides and
+sends zero. Their two registers produce four blocks on the remaining
+four-cycle. We compute the ranks in Section~\ref{sec:width}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.6pt,
+ dot/.style={circle,fill=black,inner sep=1.6pt},
+ zero/.style={circle,draw=black,fill=white,inner sep=1.8pt},
+ every node/.style={font=\small}]
+\draw (-1.5,1)--(1.5,1)--(1.5,-1)--(-1.5,-1)--cycle;
+\foreach \x/\y/\t in {-1.5/1/S,1.5/1/T,-1.5/-1/T,1.5/-1/S}{
+\draw (\x,\y) node[dot]{} -- (1.35*\x,1.35*\y) node[pos=1.28] {\(\t\)};
+}
+\draw (0,1) node[zero]{} -- (0,1.82) node[dot]{} node[right=3pt] {\(t_1\)};
+\draw (-.6,2.36) node[above]{\(S\)} -- (0,1.82) -- (.6,2.36) node[above]{\(T\)};
+\draw (1.5,0) node[zero]{} -- (2.5,0) node[dot]{} node[below=3pt] {\(t_2\)};
+\draw (3.1,.54) node[right]{\(S\)} -- (2.5,0) -- (3.1,-.54) node[right]{\(T\)};
+\draw[->] (4.1,0) -- (5.1,0);
+\begin{scope}[xshift=8.2cm]
+\draw (-1.5,1)--(1.5,1)--(1.5,-1)--(-1.5,-1)--cycle;
+\foreach \x/\y/\t in {-1.5/1/S,1.5/1/T,-1.5/-1/T,1.5/-1/S}{
+\draw (\x,\y) node[dot]{} -- (1.35*\x,1.35*\y) node[pos=1.28] {\(\t\)};
+}
+\node[above] at (0,1) {\(M_1(t_1)\)};
+\node[right] at (1.5,0) {\(M_2(t_2)\)};
+\node[below] at (0,-1) {\(K\)};
+\node[left] at (-1.5,0) {\(K\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Two vertices with zero labels (open circles) become edge
+weights on the reduced cycle. The letters \(S,T\) denote terminals.}
+\label{fig:pair}
+\end{figure}
+
+\subsection{The product identity test}
+
+Use independent matrix indeterminates in \eqref{eq:color}. Orient
+each branch away from the cycle. For a zero label sent from a child
+to its parent, compute a vector \(w\) indexed by the parent spin \(s\).
+Write \(K\) for the edge matrix in parent-to-child order. If the
+child combined opposite sides and the register value is \(t\), set
+\[
+                    w_s=K_{st}.
+\]
+If it combined two zero labels, with incoming vectors \(u,v\), set
+\begin{equation}\label{eq:weights}
+                    w_s=\sum_{t=0}^1 K_{st}u_t v_t .
+\end{equation}
+A vertex sending a side carries no vector. Every register is still
+counted, even when a later nonzero label makes its value irrelevant
+to this test. Call a register \emph{visible} if its value passes
+through zero labels all the way to the cycle.
+
+Use a fixed orientation of the cycle. Between successive surviving
+vertices take the ordered product of edge matrices, inserting
+\(\diag(w_0,w_1)\) at each suppressed vertex along the path. For
+example, one suppressed vertex gives \(K\diag(w_0,w_1)L\). Denote
+the resulting matrices by \(M_1,\ldots,M_{2d}\). An assignment is
+counted by \(B\) precisely when
+\begin{equation}\label{eq:balanced}
+        \prod_{j\ {\rm odd}}\lambda(M_j)
+           =\prod_{j\ {\rm even}}\lambda(M_j)
+\end{equation}
+as rational functions of the slot matrices. Clearing denominators
+gives a polynomial test with integer coefficients. The formula
+allows enumeration of \(2^r\) assignments. For cycles without
+suppression the edge-type criterion in Theorem~\ref{thm:cycle}
+evaluates all the tests at once.
+
+\subsection{Cut costs and the block decomposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unicyclic}]
+Assign each internal vertex a side and count edges between unlike
+sides. The least possible count is the cut size. Conditional on the
+parent side \(s\), a branch with \(r'\) registers and label \(L\)
+has minimum cost
+\[
+               r'+{\bf1}_{L\ne0,\ L\ne s}.
+\]
+This holds for a leaf. To combine two branches, minimize the sum of
+their costs at a side \(t\) plus \({\bf1}_{s\ne t}\) for the parent
+edge. Equal nonzero labels or one nonzero label retain the indicated
+penalty. Opposite labels cost one regardless of \(s\), exactly the
+new register. Two zero labels add no penalty. On the cycle the
+minimum cost between consecutive survivors is one if their assigned
+sides differ and zero otherwise. Thus the reduced problem contributes
+\(\nu_0\) as on an ordinary cycle, with the stated values for zero,
+one or two survivors.
+
+We next prove the parallel rank calculation. Work over the rational
+function field of the slot entries. For a fixed parent spin \(s\),
+the branch contributes a matrix with its \(S\) terminals indexing
+rows and its \(T\) terminals indexing columns. After invertible
+changes of basis on the two terminal spaces, independent of \(s\),
+it is a direct sum over all \(2^{r'}\) assignments of the branch
+registers, up to unused zero rows and columns. Each summand is
+\[
+ \begin{array}{c|ccc}
+  L & S & T & 0\\ \hline
+  \text{summand at }s & e_s & e_s^{\mathsf T} & w_s .
+ \end{array}
+\]
+A terminal gives this form by a change of basis on its leg. To
+prove the induction, first take the tensor product of the two
+child decompositions and fix the two sets of register indices.
+The child blocks at spin \(t\) are combined with coefficients
+\(K_{st}\), summed over \(t\). Two \(S\) labels give the two
+independent vectors \(e_t\otimes e_t\), and an \(S\) and a zero
+give \(w_t e_t\). Multiplication by the invertible matrix \(K\)
+preserves independence. A basis change in this block therefore
+gives \(e_s\). The \(T\) cases are the transposes. Opposite labels
+give a diagonal matrix with entries \(K_{s0},K_{s1}\), precisely
+the two new register blocks. Two zeros give \eqref{eq:weights}.
+The scalar weights used here are nonzero, since taking all slot
+matrices equal gives the common edge matrix
+\begin{equation}\label{eq:positive}
+   K_*=\begin{pmatrix}2&1\\1&0\end{pmatrix}^{\mathsf T}
+        \begin{pmatrix}2&1\\1&0\end{pmatrix}
+       =\begin{pmatrix}5&2\\2&1\end{pmatrix}
+\end{equation}
+and makes all scalar weights positive. Changes within separate
+register blocks combine to a single invertible change on each side.
+
+Taking the product of the branch decompositions gives a direct
+sum of \(2^r\) matrices. Within one block, summing over the spins
+at suppressed vertices is exactly the matrix multiplication in
+the product test. At the specialization \eqref{eq:positive} all
+effective matrices have positive entries and positive determinant.
+Thus over the function field they are invertible with no zero
+entries and \(z(M_j)\ne-1\). With no surviving vertex the trace
+is a nonzero scalar. With one survivor the block is a nonzero
+vector. With two on opposite sides it is the entrywise product
+of one effective matrix and the transpose of the other. Its
+determinant is positive at \eqref{eq:positive}, since both
+factors have \(z>1\). With two on the same side its rank is one.
+For larger cycles Lemma~\ref{lem:path} and Corollary~\ref{cor:three}
+give precisely \eqref{eq:blockcount} and the asserted full ranks.
+
+For a tree choose a terminal as the parent of the entire remaining
+branch. An invertible change on this external leg allows the first
+edge to carry \(K_*\). If the branch label is opposite to the chosen
+terminal's side each block has rank two, otherwise it has rank one.
+This agrees with the conditional cut cost just proved. A single
+edge joining two terminals gives the same conclusion directly.
+\end{proof}
+
+\section{A sharp bound from the number of suppressed vertices}\label{sec:width}
+
+The product identity in \eqref{eq:balanced} distinguishes blocks
+even when all internal vertices use one tensor. The following bound
+depends only on the number of suppressed vertices. A preliminary
+test often rules out any loss.
+
+\begin{proposition}\label{prop:odd}
+Suppose the reduced cycle alternates and has length at least four.
+For each end type \(p\), count its incidences on the original cycle
+edges that make up odd reduced paths, and likewise on even reduced
+paths. If the two counts differ for some type, the flow equals the cut.
+In particular every network with an odd cycle attains its cut.
+\end{proposition}
+
+\begin{proof}
+Choose positive real slot matrices and let \(U_p\) tend to a
+positive rank-one matrix with its determinant vanishing to order one.
+All other slot matrices remain positive and invertible. The branch
+recursion uses only sums and products of positive entries, so every
+weight has a positive finite limit. In an effective matrix \(M_j\)
+each entry therefore has a positive limit and the order of vanishing
+of the determinant is precisely the number of ends of type \(p\)
+on its path. Equality in \eqref{eq:balanced} requires equal pole
+orders, hence equal counts. Summing over types forces equality of
+the total path lengths on the two parities. This is impossible
+on an odd cycle. The other reduced cuts already attain their cut
+by Theorem~\ref{thm:unicyclic}.
+\end{proof}
+
+\begin{theorem}\label{thm:width}
+Suppose the reduced cycle alternates and has length \(2d\ge4\).
+If \(k\) vertices of the original cycle were suppressed, then
+\begin{equation}\label{eq:width}
+      \frac{\QMF}{\QMC}
+           \ \ge\ 1-\frac{\binom{k}{\lfloor k/2\rfloor}}{4\cdot2^k}.
+\end{equation}
+The bound also holds with \(k\) replaced by the number \(v\ge k\)
+of visible registers. For every even \(k\ge0\) and every \(d\ge2\)
+with \(2d\ge k\) there is a one-color example with equality.
+\end{theorem}
+
+\begin{proof}
+Specialize all edge matrices to \(K_*\) in \eqref{eq:positive}.
+Each identity in \eqref{eq:balanced} survives this choice.
+Write \(x=w_0/w_1\) at a zero label. At a new register,
+\(x\) is \(5/2\) or \(2\). When two zero labels with ratios
+\(x_1,x_2\) are combined,
+\[
+               x=\frac{5x_1x_2+2}{2x_1x_2+1}.
+\]
+In particular \(x>1\), and this expression is strictly increasing
+in each argument. Every suppressed vertex has at least one visible register among
+its descendants, and their branches are disjoint. We may therefore
+choose either one visible register per suppressed vertex or all
+visible registers. Denote the number chosen by \(j\), and fix the
+remaining \(r-j\) registers.
+
+Fix a suppressed vertex and let \(x\) be its ratio, with all
+other suppressed vertices fixed. This ratio increases strictly in
+each chosen register below the vertex, ordered from one to zero.
+After dropping a scalar, the matrix is
+\(M=L\diag(x,1)R\), where \(L,R\) are products of copies of \(K_*\)
+and positive diagonal matrices. Here \(L\) ends with \(K_*\) and
+\(R\) starts with \(K_*\). Thus both have positive determinant,
+the first column of \(L\) strictly dominates its second entrywise,
+and the first row of \(R\) strictly dominates its second. Put
+\[
+  u=\frac{M_{01}M_{10}}{\det M}
+    =a x+b+\frac{c}{x}, \qquad \lambda(M)=u(1+u).
+\]
+The coefficients of \(x\) and \(1/x\) are
+\[
+ a=\frac{L_{00}L_{10}R_{01}R_{00}}{\det L\det R},\qquad
+ c=\frac{L_{01}L_{11}R_{11}R_{10}}{\det L\det R}.
+\]
+Consequently \(a>c>0\), so both \(u\) and \(\lambda(M)\) increase
+strictly for \(x>1\).
+
+Order the two values of each chosen register so that increasing
+it increases the left side of \eqref{eq:balanced} divided by the
+right side. This is possible because each chosen register affects
+only one effective edge. The ratio is now strictly increasing along
+every strict comparison in the Boolean lattice on \(j\) coordinates.
+Assignments satisfying \eqref{eq:balanced} form an antichain.
+Sperner's theorem \cite{Sperner} gives
+\(B\le 2^{r-j}\binom{j}{\lfloor j/2\rfloor}\). Theorem~\ref{thm:unicyclic} yields
+\eqref{eq:width}.
+
+For sharpness start with a cycle of length \(2d\) with alternating
+terminals. Subdivide \(k/2\) odd edges and \(k/2\) even edges once.
+Join each new vertex to a new trivalent vertex carrying two terminals,
+one on each side. Use the same tensor everywhere with consistent
+left, right and external slots on the cycle and the same slot
+facing the cycle at every added pair of terminals. There are
+\(r=k\) registers. Unsubdivided edges have one common matrix \(K\).
+Each subdivided edge has one of two matrices
+\[
+               K\diag(J_{0t},J_{1t})K,\qquad t=0,1 ,
+\]
+with the same branch matrix \(J\) throughout. Whenever the two
+parities have equal numbers of registers set to one, the products
+in \eqref{eq:balanced} agree identically. This accounts for
+\(\sum_j\binom{k/2}j^2=\binom{k}{k/2}\) assignments, attaining
+the upper bound on \(B\).
+\end{proof}
+
+In Figure~\ref{fig:pair}, \(k=d=2\). The two assignments with
+\(t_1=t_2\) give rank three and the two with \(t_1\ne t_2\)
+give rank four. Thus \(\QMF=14\) and \(\QMC=16\).
+As \(k\) tends to infinity through even integers the sharp relative
+deficit is asymptotic to \(1/\sqrt{8\pi k}\). For
+\(k=0\) the only possible deficits are zero and one quarter, even
+if many registers occur inside the attached trees.
+
+\subsection{A family on a fixed six-cycle}
+
+\begin{corollary}\label{cor:comb}
+For every \(s\ge1\), a one-color network on a six-cycle with two
+attached trees has \(\QMF=2^{2s+2}-2^s\) and \(\QMC=2^{2s+2}\).
+\end{corollary}
+
+\begin{proof}
+In Figure~\ref{fig:pair} replace each attached pair by the same
+branch. A branch of size one is the original pair, and a branch
+of size \(s>1\) joins a pair on the left to a branch of size
+\(s-1\) on the right. At every off-cycle vertex use slots \(L,R,P\)
+for the left child, right child and parent. At the cycle use the same
+slots for the preceding edge, following edge and external branch.
+The \(s\) registers in each branch form an ordered binary word.
+Identical words in the two branches satisfy \eqref{eq:balanced}.
+We show that different words fail at a single specialization.
+
+Take the slot matrices in \eqref{eq:color} to be
+\[
+ L=\begin{pmatrix}3&1\\2&1\end{pmatrix},\qquad
+ R=\begin{pmatrix}5&2\\2&1\end{pmatrix},\qquad
+ P=\begin{pmatrix}2&1\\1&1\end{pmatrix}.
+\]
+For an edge with matrix \(M\), a child weight ratio \(x\) becomes
+\(f_M(x)=(M_{00}x+M_{01})/(M_{10}x+M_{11})\) at its parent.
+A fixed register bit \(t\) uses the column ratio \(M_{0t}/M_{1t}\).
+Set \(A=L^{\mathsf T}P\), \(B'=R^{\mathsf T}P\), and let
+\(a_t,b_t\) be their respective column ratios. Then
+\[
+ a_0=8/3,\quad a_1=5/2,\qquad b_0=12/5,\quad b_1=7/3 .
+\]
+For a branch of size two the root ratio before the parent
+edge is \(a_{t_1}b_{t_2}\). For larger branches it is
+\(a_{t_1} f_{B'}(x)\) for the corresponding ratio \(x\) of the
+remaining branch. Since \(a_0 b_1>a_1 b_0\), the two intervals
+\(a_t[b_1,b_0]\) are disjoint. The first bit is determined by
+the ratio. Strict monotonicity of \(f_{B'}\) recovers the remaining
+ratio, so induction distinguishes all words.
+
+The parent edge at the cycle uses \(P^{\mathsf T}P\), preserving
+distinctness and giving ratios greater than one, also for size one.
+The cycle matrix \(R^{\mathsf T}L=\left(\begin{smallmatrix}19&7\\8&3\end{smallmatrix}\right)\)
+has positive determinant and the row and column inequalities of
+Theorem~\ref{thm:width}. The same computation of \(u\) shows that
+distinct ratios give distinct values of \(\lambda\) on the subdivided
+edges. The two unchanged edges cancel in \eqref{eq:balanced}.
+Thus \(B=2^s\) out of \(2^{2s}\) assignments, giving the result.
+\end{proof}
+
+\section*{Acknowledgment}
+I asked Astra, an AI assistant from OpenAI, to select a public
+problem with scope for a substantial advance, check papers and
+repositories for earlier results, and develop and test a full proof.
+Astra selected quantum max-flow, located the fixed-order results
+of Zhang and DFR, derived the determinant and network arguments,
+checked the formulas over finite fields and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CF}
+S. X. Cui, M. H. Freedman, O. Sattath, R. Stong and G. Minton,
+Quantum max-flow/min-cut,
+\emph{J. Math. Phys.} \textbf{57} (2016), 062206.
+\arxiv{1508.04644}.
+
+\bibitem{DFR}
+DFR, Quantum max-flow for the identical-tensor four-cycle at every
+bond dimension, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25634431}{doi:10.5281/zenodo.25634431}.
+
+\bibitem{GLW}
+F. Gesmundo, J. M. Landsberg and M. Walter,
+Matrix product states and the quantum max-flow/min-cut conjectures,
+\emph{J. Math. Phys.} \textbf{59} (2018), 102205.
+\arxiv{1801.09106}.
+
+\bibitem{GLS}
+F. Gesmundo, V. Lysikov and V. Steffan,
+Quantum max-flow in the bridge graph,
+\emph{Transform. Groups} \textbf{30} (2025), 1751--1784.
+\href{https://doi.org/10.1007/s00031-024-09863-2}{doi:10.1007/s00031-024-09863-2}.
+\arxiv{2212.09794}.
+
+\bibitem{Pearce}
+P. A. Pearce, Inversion identities for the self-dual Potts and
+Ashkin--Teller models, \emph{J. Phys. A: Math. Gen.} \textbf{20}
+(1987), 6463--6469.
+\href{https://doi.org/10.1088/0305-4470/20/18/043}{doi:10.1088/0305-4470/20/18/043}.
+
+\bibitem{Sperner}
+E. Sperner, Ein Satz über Untermengen einer endlichen Menge,
+\emph{Math. Z.} \textbf{27} (1928), 544--548.
+
+\bibitem{Z1}
+Y. Zhang, Two exact results for periodic translation-invariant quantum
+max-flow, version 1.0.0 (25 November 2026).
+\href{https://doi.org/10.5281/zenodo.24537650}{doi:10.5281/zenodo.24537650}.
+
+\bibitem{Z2}
+Y. Zhang, Exact quantum max-flow for every nonalternating periodic
+cycle cut, version 1.0.0 (26 November 2026).
+\href{https://doi.org/10.5281/zenodo.24545872}{doi:10.5281/zenodo.24545872}.
+\end{thebibliography}
+\end{document}
